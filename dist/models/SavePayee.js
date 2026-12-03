@@ -13,6 +13,7 @@ exports.SavePayeeFromJSON = SavePayeeFromJSON;
 exports.SavePayeeFromJSONTyped = SavePayeeFromJSONTyped;
 exports.SavePayeeToJSON = SavePayeeToJSON;
 exports.SavePayeeToJSONTyped = SavePayeeToJSONTyped;
+const PayeeCategorization_1 = require("./PayeeCategorization");
 /**
  * Check if a given object implements the SavePayee interface.
  */
@@ -28,6 +29,9 @@ function SavePayeeFromJSONTyped(json, ignoreDiscriminator) {
     }
     return {
         'name': json['name'] == null ? undefined : json['name'],
+        'hidden': json['hidden'] == null ? undefined : json['hidden'],
+        'categorization': json['categorization'] == null ? undefined : (0, PayeeCategorization_1.PayeeCategorizationFromJSON)(json['categorization']),
+        'default_category_id': json['default_category_id'] === undefined ? undefined : json['default_category_id'] === null ? null : json['default_category_id'],
     };
 }
 function SavePayeeToJSON(json) {
@@ -39,5 +43,8 @@ function SavePayeeToJSONTyped(value, ignoreDiscriminator = false) {
     }
     return {
         'name': value['name'],
+        'hidden': value['hidden'],
+        'categorization': (0, PayeeCategorization_1.PayeeCategorizationToJSON)(value['categorization']),
+        'default_category_id': value['default_category_id'],
     };
 }

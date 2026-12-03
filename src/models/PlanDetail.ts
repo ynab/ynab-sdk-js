@@ -22,6 +22,13 @@ import {
     PayeeLocationToJSON,
     PayeeLocationToJSONTyped,
 } from './PayeeLocation';
+import type { Account } from './Account';
+import {
+    AccountFromJSON,
+    AccountFromJSONTyped,
+    AccountToJSON,
+    AccountToJSONTyped,
+} from './Account';
 import type { CategoryBase } from './CategoryBase';
 import {
     CategoryBaseFromJSON,
@@ -50,20 +57,6 @@ import {
     SubTransactionBaseToJSON,
     SubTransactionBaseToJSONTyped,
 } from './SubTransactionBase';
-import type { ScheduledSubTransactionBase } from './ScheduledSubTransactionBase';
-import {
-    ScheduledSubTransactionBaseFromJSON,
-    ScheduledSubTransactionBaseFromJSONTyped,
-    ScheduledSubTransactionBaseToJSON,
-    ScheduledSubTransactionBaseToJSONTyped,
-} from './ScheduledSubTransactionBase';
-import type { ScheduledTransactionSummaryBase } from './ScheduledTransactionSummaryBase';
-import {
-    ScheduledTransactionSummaryBaseFromJSON,
-    ScheduledTransactionSummaryBaseFromJSONTyped,
-    ScheduledTransactionSummaryBaseToJSON,
-    ScheduledTransactionSummaryBaseToJSONTyped,
-} from './ScheduledTransactionSummaryBase';
 import type { TransactionSummaryBase } from './TransactionSummaryBase';
 import {
     TransactionSummaryBaseFromJSON,
@@ -78,13 +71,13 @@ import {
     PayeeToJSON,
     PayeeToJSONTyped,
 } from './Payee';
-import type { AccountBase } from './AccountBase';
+import type { ScheduledSubTransaction } from './ScheduledSubTransaction';
 import {
-    AccountBaseFromJSON,
-    AccountBaseFromJSONTyped,
-    AccountBaseToJSON,
-    AccountBaseToJSONTyped,
-} from './AccountBase';
+    ScheduledSubTransactionFromJSON,
+    ScheduledSubTransactionFromJSONTyped,
+    ScheduledSubTransactionToJSON,
+    ScheduledSubTransactionToJSONTyped,
+} from './ScheduledSubTransaction';
 import type { CategoryGroup } from './CategoryGroup';
 import {
     CategoryGroupFromJSON,
@@ -92,6 +85,13 @@ import {
     CategoryGroupToJSON,
     CategoryGroupToJSONTyped,
 } from './CategoryGroup';
+import type { ScheduledTransactionDetail } from './ScheduledTransactionDetail';
+import {
+    ScheduledTransactionDetailFromJSON,
+    ScheduledTransactionDetailFromJSONTyped,
+    ScheduledTransactionDetailToJSON,
+    ScheduledTransactionDetailToJSONTyped,
+} from './ScheduledTransactionDetail';
 
 /**
  * 
@@ -130,7 +130,7 @@ export interface PlanDetail {
     /**
      * 
      */
-    accounts?: Array<AccountBase>;
+    accounts?: Array<Account>;
     /**
      * 
      */
@@ -162,11 +162,11 @@ export interface PlanDetail {
     /**
      * 
      */
-    scheduled_transactions?: Array<ScheduledTransactionSummaryBase>;
+    scheduled_transactions?: Array<ScheduledTransactionDetail>;
     /**
      * 
      */
-    scheduled_subtransactions?: Array<ScheduledSubTransactionBase>;
+    scheduled_subtransactions?: Array<ScheduledSubTransaction>;
 }
 
 /**
@@ -195,7 +195,7 @@ export function PlanDetailFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'last_month': json['last_month'] == null ? undefined : json['last_month'],
         'date_format': json['date_format'] === undefined ? undefined : json['date_format'] === null ? null : DateFormatFromJSON(json['date_format']),
         'currency_format': json['currency_format'] === undefined ? undefined : json['currency_format'] === null ? null : CurrencyFormatFromJSON(json['currency_format']),
-        'accounts': json['accounts'] == null ? undefined : ((json['accounts'] as Array<any>).map(AccountBaseFromJSON)),
+        'accounts': json['accounts'] == null ? undefined : ((json['accounts'] as Array<any>).map(AccountFromJSON)),
         'payees': json['payees'] == null ? undefined : ((json['payees'] as Array<any>).map(PayeeFromJSON)),
         'payee_locations': json['payee_locations'] == null ? undefined : ((json['payee_locations'] as Array<any>).map(PayeeLocationFromJSON)),
         'category_groups': json['category_groups'] == null ? undefined : ((json['category_groups'] as Array<any>).map(CategoryGroupFromJSON)),
@@ -203,8 +203,8 @@ export function PlanDetailFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'months': json['months'] == null ? undefined : ((json['months'] as Array<any>).map(MonthDetailBaseFromJSON)),
         'transactions': json['transactions'] == null ? undefined : ((json['transactions'] as Array<any>).map(TransactionSummaryBaseFromJSON)),
         'subtransactions': json['subtransactions'] == null ? undefined : ((json['subtransactions'] as Array<any>).map(SubTransactionBaseFromJSON)),
-        'scheduled_transactions': json['scheduled_transactions'] == null ? undefined : ((json['scheduled_transactions'] as Array<any>).map(ScheduledTransactionSummaryBaseFromJSON)),
-        'scheduled_subtransactions': json['scheduled_subtransactions'] == null ? undefined : ((json['scheduled_subtransactions'] as Array<any>).map(ScheduledSubTransactionBaseFromJSON)),
+        'scheduled_transactions': json['scheduled_transactions'] == null ? undefined : ((json['scheduled_transactions'] as Array<any>).map(ScheduledTransactionDetailFromJSON)),
+        'scheduled_subtransactions': json['scheduled_subtransactions'] == null ? undefined : ((json['scheduled_subtransactions'] as Array<any>).map(ScheduledSubTransactionFromJSON)),
     };
 }
 
@@ -226,7 +226,7 @@ export function PlanDetailToJSONTyped(value?: PlanDetail | null, ignoreDiscrimin
         'last_month': value['last_month'],
         'date_format': DateFormatToJSON(value['date_format']),
         'currency_format': CurrencyFormatToJSON(value['currency_format']),
-        'accounts': value['accounts'] == null ? undefined : ((value['accounts'] as Array<any>).map(AccountBaseToJSON)),
+        'accounts': value['accounts'] == null ? undefined : ((value['accounts'] as Array<any>).map(AccountToJSON)),
         'payees': value['payees'] == null ? undefined : ((value['payees'] as Array<any>).map(PayeeToJSON)),
         'payee_locations': value['payee_locations'] == null ? undefined : ((value['payee_locations'] as Array<any>).map(PayeeLocationToJSON)),
         'category_groups': value['category_groups'] == null ? undefined : ((value['category_groups'] as Array<any>).map(CategoryGroupToJSON)),
@@ -234,8 +234,8 @@ export function PlanDetailToJSONTyped(value?: PlanDetail | null, ignoreDiscrimin
         'months': value['months'] == null ? undefined : ((value['months'] as Array<any>).map(MonthDetailBaseToJSON)),
         'transactions': value['transactions'] == null ? undefined : ((value['transactions'] as Array<any>).map(TransactionSummaryBaseToJSON)),
         'subtransactions': value['subtransactions'] == null ? undefined : ((value['subtransactions'] as Array<any>).map(SubTransactionBaseToJSON)),
-        'scheduled_transactions': value['scheduled_transactions'] == null ? undefined : ((value['scheduled_transactions'] as Array<any>).map(ScheduledTransactionSummaryBaseToJSON)),
-        'scheduled_subtransactions': value['scheduled_subtransactions'] == null ? undefined : ((value['scheduled_subtransactions'] as Array<any>).map(ScheduledSubTransactionBaseToJSON)),
+        'scheduled_transactions': value['scheduled_transactions'] == null ? undefined : ((value['scheduled_transactions'] as Array<any>).map(ScheduledTransactionDetailToJSON)),
+        'scheduled_subtransactions': value['scheduled_subtransactions'] == null ? undefined : ((value['scheduled_subtransactions'] as Array<any>).map(ScheduledSubTransactionToJSON)),
     };
 }
 

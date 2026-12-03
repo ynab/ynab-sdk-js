@@ -7,6 +7,9 @@
 Name | Type
 ------------ | -------------
 `name` | string
+`hidden` | boolean
+`categorization` | [PayeeCategorization](PayeeCategorization.md)
+`default_category_id` | string
 
 ## Example
 
@@ -16,6 +19,9 @@ import type { SavePayee } from ''
 // TODO: Update the object below with actual values
 const example = {
   "name": null,
+  "hidden": null,
+  "categorization": null,
+  "default_category_id": null,
 } satisfies SavePayee
 
 console.log(example)

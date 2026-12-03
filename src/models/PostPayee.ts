@@ -15,7 +15,7 @@ import { mapValues } from '../runtime';
  */
 export interface PostPayee {
     /**
-     * The name of the payee.
+     * The name of the payee.  It must not match another payee's name, ignoring case, or start with "Transfer : ", "Starting Balance", "Manual Balance Adjustment" or "Reconciliation Balance Adjustment".
      */
     name: string;
 }

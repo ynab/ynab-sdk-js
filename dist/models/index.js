@@ -67,6 +67,7 @@ __exportStar(require("./PatchMonthCategoryWrapper"), exports);
 __exportStar(require("./PatchPayeeWrapper"), exports);
 __exportStar(require("./PatchTransactionsWrapper"), exports);
 __exportStar(require("./Payee"), exports);
+__exportStar(require("./PayeeCategorization"), exports);
 __exportStar(require("./PayeeLocation"), exports);
 __exportStar(require("./PayeeLocationResponse"), exports);
 __exportStar(require("./PayeeLocationResponseData"), exports);

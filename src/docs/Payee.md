@@ -10,6 +10,9 @@ Name | Type
 `name` | string
 `transfer_account_id` | string
 `deleted` | boolean
+`hidden` | boolean
+`categorization` | [PayeeCategorization](PayeeCategorization.md)
+`default_category_id` | string
 
 ## Example
 
@@ -22,6 +25,9 @@ const example = {
   "name": null,
   "transfer_account_id": null,
   "deleted": null,
+  "hidden": null,
+  "categorization": null,
+  "default_category_id": null,
 } satisfies Payee
 
 console.log(example)

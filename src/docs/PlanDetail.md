@@ -13,7 +13,7 @@ Name | Type
 `last_month` | string
 `date_format` | [DateFormat](DateFormat.md)
 `currency_format` | [CurrencyFormat](CurrencyFormat.md)
-`accounts` | [Array&lt;AccountBase&gt;](AccountBase.md)
+`accounts` | [Array&lt;Account&gt;](Account.md)
 `payees` | [Array&lt;Payee&gt;](Payee.md)
 `payee_locations` | [Array&lt;PayeeLocation&gt;](PayeeLocation.md)
 `category_groups` | [Array&lt;CategoryGroup&gt;](CategoryGroup.md)
@@ -21,8 +21,8 @@ Name | Type
 `months` | [Array&lt;MonthDetailBase&gt;](MonthDetailBase.md)
 `transactions` | [Array&lt;TransactionSummaryBase&gt;](TransactionSummaryBase.md)
 `subtransactions` | [Array&lt;SubTransactionBase&gt;](SubTransactionBase.md)
-`scheduled_transactions` | [Array&lt;ScheduledTransactionSummaryBase&gt;](ScheduledTransactionSummaryBase.md)
-`scheduled_subtransactions` | [Array&lt;ScheduledSubTransactionBase&gt;](ScheduledSubTransactionBase.md)
+`scheduled_transactions` | [Array&lt;ScheduledTransactionDetail&gt;](ScheduledTransactionDetail.md)
+`scheduled_subtransactions` | [Array&lt;ScheduledSubTransaction&gt;](ScheduledSubTransaction.md)
 
 ## Example
 

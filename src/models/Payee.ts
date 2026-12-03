@@ -8,6 +8,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { PayeeCategorization } from './PayeeCategorization';
+import {
+    PayeeCategorizationFromJSON,
+    PayeeCategorizationFromJSONTyped,
+    PayeeCategorizationToJSON,
+    PayeeCategorizationToJSONTyped,
+} from './PayeeCategorization';
+
 /**
  * 
  * @export
@@ -30,7 +38,21 @@ export interface Payee {
      * Whether or not the payee has been deleted.  Deleted payees will only be included in delta requests.
      */
     deleted: boolean;
+    /**
+     * Whether or not the payee is hidden.  Hidden payees are not suggested when entering transactions.
+     */
+    hidden: boolean;
+    /**
+     * 
+     */
+    categorization: PayeeCategorization;
+    /**
+     * The category new transactions for this payee are assigned, or null if they are not auto-categorized.  It can change without the payee being included in a delta request, for example when that category is hidden or deleted.
+     */
+    default_category_id: string | null;
 }
+
+
 
 /**
  * Check if a given object implements the Payee interface.
@@ -39,6 +61,9 @@ export function instanceOfPayee(value: object): value is Payee {
     if (!('id' in value) || value['id'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('deleted' in value) || value['deleted'] === undefined) return false;
+    if (!('hidden' in value) || value['hidden'] === undefined) return false;
+    if (!('categorization' in value) || value['categorization'] === undefined) return false;
+    if (!('default_category_id' in value) || value['default_category_id'] === undefined) return false;
     return true;
 }
 
@@ -56,6 +81,9 @@ export function PayeeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Pay
         'name': json['name'],
         'transfer_account_id': json['transfer_account_id'] === undefined ? undefined : json['transfer_account_id'] === null ? null : json['transfer_account_id'],
         'deleted': json['deleted'],
+        'hidden': json['hidden'],
+        'categorization': PayeeCategorizationFromJSON(json['categorization']),
+        'default_category_id': json['default_category_id'],
     };
 }
 
@@ -74,6 +102,9 @@ export function PayeeToJSONTyped(value?: Payee | null, ignoreDiscriminator: bool
         'name': value['name'],
         'transfer_account_id': value['transfer_account_id'],
         'deleted': value['deleted'],
+        'hidden': value['hidden'],
+        'categorization': PayeeCategorizationToJSON(value['categorization']),
+        'default_category_id': value['default_category_id'],
     };
 }
 

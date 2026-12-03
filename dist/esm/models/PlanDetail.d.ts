@@ -6,16 +6,16 @@
  */
 import type { MonthDetailBase } from './MonthDetailBase';
 import type { PayeeLocation } from './PayeeLocation';
+import type { Account } from './Account';
 import type { CategoryBase } from './CategoryBase';
 import type { CurrencyFormat } from './CurrencyFormat';
 import type { DateFormat } from './DateFormat';
 import type { SubTransactionBase } from './SubTransactionBase';
-import type { ScheduledSubTransactionBase } from './ScheduledSubTransactionBase';
-import type { ScheduledTransactionSummaryBase } from './ScheduledTransactionSummaryBase';
 import type { TransactionSummaryBase } from './TransactionSummaryBase';
 import type { Payee } from './Payee';
-import type { AccountBase } from './AccountBase';
+import type { ScheduledSubTransaction } from './ScheduledSubTransaction';
 import type { CategoryGroup } from './CategoryGroup';
+import type { ScheduledTransactionDetail } from './ScheduledTransactionDetail';
 /**
  *
  * @export
@@ -53,7 +53,7 @@ export interface PlanDetail {
     /**
      *
      */
-    accounts?: Array<AccountBase>;
+    accounts?: Array<Account>;
     /**
      *
      */
@@ -85,11 +85,11 @@ export interface PlanDetail {
     /**
      *
      */
-    scheduled_transactions?: Array<ScheduledTransactionSummaryBase>;
+    scheduled_transactions?: Array<ScheduledTransactionDetail>;
     /**
      *
      */
-    scheduled_subtransactions?: Array<ScheduledSubTransactionBase>;
+    scheduled_subtransactions?: Array<ScheduledSubTransaction>;
 }
 /**
  * Check if a given object implements the PlanDetail interface.

@@ -49,6 +49,7 @@ export * from './PatchMonthCategoryWrapper';
 export * from './PatchPayeeWrapper';
 export * from './PatchTransactionsWrapper';
 export * from './Payee';
+export * from './PayeeCategorization';
 export * from './PayeeLocation';
 export * from './PayeeLocationResponse';
 export * from './PayeeLocationResponseData';
