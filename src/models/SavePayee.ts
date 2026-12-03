@@ -8,6 +8,14 @@
  */
 
 import { mapValues } from '../runtime';
+import type { PayeeCategorization } from './PayeeCategorization';
+import {
+    PayeeCategorizationFromJSON,
+    PayeeCategorizationFromJSONTyped,
+    PayeeCategorizationToJSON,
+    PayeeCategorizationToJSONTyped,
+} from './PayeeCategorization';
+
 /**
  * 
  * @export
@@ -15,10 +23,24 @@ import { mapValues } from '../runtime';
  */
 export interface SavePayee {
     /**
-     * The name of the payee.
+     * The name of the payee.  It must not match another payee's name, ignoring case, or start with "Transfer : ", "Starting Balance", "Manual Balance Adjustment" or "Reconciliation Balance Adjustment". Transfer payees cannot be renamed.
      */
     name?: string;
+    /**
+     * Whether or not the payee is hidden.  Transfer payees cannot be hidden.
+     */
+    hidden?: boolean;
+    /**
+     * 
+     */
+    categorization?: PayeeCategorization;
+    /**
+     * The category to always use.  Only used when categorization is "fixed", and required then unless the payee already has one.  It must be Ready to Assign or a visible category that is not a credit card payment category.
+     */
+    default_category_id?: string | null;
 }
+
+
 
 /**
  * Check if a given object implements the SavePayee interface.
@@ -38,6 +60,9 @@ export function SavePayeeFromJSONTyped(json: any, ignoreDiscriminator: boolean):
     return {
         
         'name': json['name'] == null ? undefined : json['name'],
+        'hidden': json['hidden'] == null ? undefined : json['hidden'],
+        'categorization': json['categorization'] == null ? undefined : PayeeCategorizationFromJSON(json['categorization']),
+        'default_category_id': json['default_category_id'] === undefined ? undefined : json['default_category_id'] === null ? null : json['default_category_id'],
     };
 }
 
@@ -53,6 +78,9 @@ export function SavePayeeToJSONTyped(value?: SavePayee | null, ignoreDiscriminat
     return {
         
         'name': value['name'],
+        'hidden': value['hidden'],
+        'categorization': PayeeCategorizationToJSON(value['categorization']),
+        'default_category_id': value['default_category_id'],
     };
 }
 

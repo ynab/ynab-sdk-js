@@ -64,6 +64,7 @@ docs/PatchMonthCategoryWrapper.md
 docs/PatchPayeeWrapper.md
 docs/PatchTransactionsWrapper.md
 docs/Payee.md
+docs/PayeeCategorization.md
 docs/PayeeLocation.md
 docs/PayeeLocationResponse.md
 docs/PayeeLocationResponseData.md
@@ -193,6 +194,7 @@ models/PatchMonthCategoryWrapper.ts
 models/PatchPayeeWrapper.ts
 models/PatchTransactionsWrapper.ts
 models/Payee.ts
+models/PayeeCategorization.ts
 models/PayeeLocation.ts
 models/PayeeLocationResponse.ts
 models/PayeeLocationResponseData.ts

@@ -36,6 +36,12 @@ export interface CreatePayeeRequest {
     data: PostPayeeWrapper;
 }
 
+export interface DeletePayeeRequest {
+    planId: string;
+    payeeId: string;
+    replacementPayeeId?: string;
+}
+
 export interface GetPayeeByIdRequest {
     planId: string;
     payeeId: string;
@@ -102,6 +108,55 @@ export class PayeesApi extends runtime.BaseAPI {
      */
     async createPayee(planId: string, data: PostPayeeWrapper, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SavePayeeResponse> {
         const response = await this.createPayeeRaw({ planId: planId, data: data }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Deletes a payee.  Its transactions, scheduled transactions, rename rules and locations move to the replacement payee, or, without one, are left with no payee and its rename rules and locations are deleted.  Transfer payees and the Starting Balance and balance adjustment payees cannot be deleted.
+     * Delete a payee
+     */
+    async deletePayeeRaw(requestParameters: DeletePayeeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SavePayeeResponse>> {
+        if (requestParameters.planId === null || requestParameters.planId === undefined) {
+            throw new runtime.RequiredError('planId','Required parameter requestParameters.planId was null or undefined when calling deletePayee.');
+        }
+
+        if (requestParameters.payeeId === null || requestParameters.payeeId === undefined) {
+            throw new runtime.RequiredError('payeeId','Required parameter requestParameters.payeeId was null or undefined when calling deletePayee.');
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters.replacementPayeeId !== undefined) {
+            queryParameters['replacement_payee_id'] = requestParameters.replacementPayeeId;
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+        headerParameters['Accept'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearer", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+        const response = await this.request({
+            path: `/plans/{plan_id}/payees/{payee_id}`.replace(`{${"plan_id"}}`, encodeURIComponent(String(requestParameters.planId))).replace(`{${"payee_id"}}`, encodeURIComponent(String(requestParameters.payeeId))),
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        }, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SavePayeeResponseFromJSON(jsonValue));
+    }
+
+    /**
+     * Deletes a payee.  Its transactions, scheduled transactions, rename rules and locations move to the replacement payee, or, without one, are left with no payee and its rename rules and locations are deleted.  Transfer payees and the Starting Balance and balance adjustment payees cannot be deleted.
+     * Delete a payee
+     */
+    async deletePayee(planId: string, payeeId: string, replacementPayeeId?: string, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SavePayeeResponse> {
+        const response = await this.deletePayeeRaw({ planId: planId, payeeId: payeeId, replacementPayeeId: replacementPayeeId }, initOverrides);
         return await response.value();
     }
 

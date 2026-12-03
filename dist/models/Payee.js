@@ -13,6 +13,7 @@ exports.PayeeFromJSON = PayeeFromJSON;
 exports.PayeeFromJSONTyped = PayeeFromJSONTyped;
 exports.PayeeToJSON = PayeeToJSON;
 exports.PayeeToJSONTyped = PayeeToJSONTyped;
+const PayeeCategorization_1 = require("./PayeeCategorization");
 /**
  * Check if a given object implements the Payee interface.
  */
@@ -22,6 +23,12 @@ function instanceOfPayee(value) {
     if (!('name' in value) || value['name'] === undefined)
         return false;
     if (!('deleted' in value) || value['deleted'] === undefined)
+        return false;
+    if (!('hidden' in value) || value['hidden'] === undefined)
+        return false;
+    if (!('categorization' in value) || value['categorization'] === undefined)
+        return false;
+    if (!('default_category_id' in value) || value['default_category_id'] === undefined)
         return false;
     return true;
 }
@@ -37,6 +44,9 @@ function PayeeFromJSONTyped(json, ignoreDiscriminator) {
         'name': json['name'],
         'transfer_account_id': json['transfer_account_id'] === undefined ? undefined : json['transfer_account_id'] === null ? null : json['transfer_account_id'],
         'deleted': json['deleted'],
+        'hidden': json['hidden'],
+        'categorization': (0, PayeeCategorization_1.PayeeCategorizationFromJSON)(json['categorization']),
+        'default_category_id': json['default_category_id'],
     };
 }
 function PayeeToJSON(json) {
@@ -51,5 +61,8 @@ function PayeeToJSONTyped(value, ignoreDiscriminator = false) {
         'name': value['name'],
         'transfer_account_id': value['transfer_account_id'],
         'deleted': value['deleted'],
+        'hidden': value['hidden'],
+        'categorization': (0, PayeeCategorization_1.PayeeCategorizationToJSON)(value['categorization']),
+        'default_category_id': value['default_category_id'],
     };
 }

@@ -168,6 +168,9 @@ export const payeeFactory = Factory.makeFactory<models.Payee>({
   name: Factory.each((i) => `name #${i}`),
   transfer_account_id: Factory.each((i) => `Transfer_account_id #${i}`),
   deleted: false,
+  hidden: false,
+  categorization: models.PayeeCategorization.History,
+  default_category_id: null,
 });
 
 export const payeesResponseFactory = Factory.makeFactory<models.PayeesResponse>(
