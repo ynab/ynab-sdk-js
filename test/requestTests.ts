@@ -270,6 +270,28 @@ describe("API requests", () => {
       );
       verifyRequestDetails(`${BASE_URL}/plans/${budgetId}/payees/${payeeId}`);
     });
+
+    it("Should deletePayee with a replacement payee", async () => {
+      const ynabAPI = new ynab.API(API_KEY, BASE_URL);
+
+      const payeeId = "payeeId";
+      const replacementPayeeId = "replacementPayeeId";
+      await callApiAndVerifyResponse(
+        () => ynabAPI.payees.deletePayee(budgetId, payeeId, replacementPayeeId),
+        {
+          data: {
+            payee: factories.payeeFactory.build({ deleted: true }),
+            server_knowledge: 1,
+          },
+        }
+      );
+      verifyRequestDetails(
+        `${BASE_URL}/plans/${budgetId}/payees/${payeeId}?replacement_payee_id=${replacementPayeeId}`,
+        API_KEY,
+        1,
+        "DELETE"
+      );
+    });
   });
 
   describe("/plans/payee_locations", () => {
